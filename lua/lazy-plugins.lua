@@ -134,11 +134,16 @@ require('lazy').setup({
   },
 
   -- "gc" to comment visual regions/lines
+  -- {
+  --   'numToStr/Comment.nvim',
+  --   opts = {
+  --     ignore = '^$',
+  --   },
+  -- },
   {
-    'numToStr/Comment.nvim',
-    -- opts = {
-    --   ignore = '^$',
-    -- },
+    'nvim-mini/mini.comment',
+    version = false,
+    opts = { options = { ignore_blank_line = true } },
   },
 
   -- Fuzzy Finder (files, lsp, etc)
