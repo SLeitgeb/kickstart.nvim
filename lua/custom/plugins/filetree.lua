@@ -4,6 +4,8 @@ vim.cmd [[ let g:neo_tree_remove_legacy_commands = 1 ]]
 -- IMPORTANT: install `fd` make the fuzzy finder work correctly on hidden files.
 -- sudo pacman -S fd
 
+-- return {}
+
 return {
   'nvim-neo-tree/neo-tree.nvim',
   version = '*',
