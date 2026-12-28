@@ -26,6 +26,25 @@ vim.api.nvim_create_autocmd("OptionSet", {
   callback = reload_theme,
 })
 
+-- Nvim's built-in OSC 11 background detection re-queries the terminal on
+-- resume (e.g. after <C-z>/fg) and overwrites 'background' with the
+-- terminal's own bg color, clobbering darkman's setting. It only disables
+-- itself when 'background' is set before VimEnter with a real script SID,
+-- which never happens here (darkman sets it after startup, and Lua sets are
+-- tagged SID_LUA). Remove its TermResponse handler instead.
+vim.api.nvim_create_autocmd("VimEnter", {
+  group = augroup,
+  callback = function()
+    local ok, autocmds = pcall(vim.api.nvim_get_autocmds, { group = 'nvim.tty', event = 'TermResponse' })
+    if not ok then return end
+    for _, au in ipairs(autocmds) do
+      if (au.desc or ''):find("background") then
+        vim.api.nvim_del_autocmd(au.id)
+      end
+    end
+  end,
+})
+
 return {
   {
     -- Theme inspired by Atom
